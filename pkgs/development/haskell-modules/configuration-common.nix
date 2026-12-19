@@ -106,7 +106,8 @@ with haskellLib;
         # TODO(@sternenseemann): make conditional once a GHC release ships Cabal 3.18
         # !!! Use cself/csuper inside for the actual overrides
         cabalInstallOverlay = cself: csuper: {
-          Cabal = cself.Cabal_3_18_2_0;
+          # jailbreak to allow bundled process on GHC 9.8 and 9.10
+          Cabal = doJailbreak cself.Cabal_3_18_2_0;
           Cabal-syntax = cself.Cabal-syntax_3_18_2_0;
 
           # Forbids Cabal >= 3.18
